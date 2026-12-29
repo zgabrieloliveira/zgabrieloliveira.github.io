@@ -1,0 +1,51 @@
+---
+layout: default
+title: Modernizing without starting over
+share-description: "How I made a legacy platform faster, safer to change, and ready to grow, step by step, while people kept using it every day."
+show-avatar: false
+---
+
+<div class="portfolio">
+  <div class="page-intro">
+    <h1>Modernizing without starting over</h1>
+    <p>How I made a legacy platform faster, safer to change, and ready to grow, step by step, while people kept using it every day.</p>
+  </div>
+
+  <dl class="impact">
+    <div><dt>faster data loading for a list of 16,000+ worker records</dt><dd>50x</dd></div>
+    <div><dt>automated tests protecting every change</dt><dd>4,500+</dd></div>
+    <div><dt>to make the platform stable; everything else came over the following months</dt><dd>1 month</dd></div>
+  </dl>
+
+  <section class="prose">
+    <h2>What was at stake</h2>
+    <p>The platform manages the people who work for hundreds of supplier companies at a large industrial operation: who is cleared to start, who is still in the process, and who has moved to another company. A lot of daily work depends on it.</p>
+    <p>Like many systems that grow for years, it had become slow in places and hard to change. My first goal was to make it stable, and I had one month to do it.</p>
+  </section>
+
+  <section class="prose">
+    <h2>The decision</h2>
+    <p>A full rewrite on a newer stack was on the table. But it would take far more than a month, the database had to stay as it was, and the people using the system needed results right away.</p>
+    <p>So I kept the technology and changed the order of things. The first month was all about stability. Over the following months, I built up the tests, so I could change things without breaking what people relied on. Then I worked on what hurt the most, starting with speed. Only after that did I reorganize the code around the business.</p>
+    <p>Once the system was stable and fast, the rewrite stopped being urgent. It would have cost a lot and changed little for the people using it.</p>
+  </section>
+
+  <section>
+    <h2>What changed</h2>
+    <dl class="facts">
+      <div><dt>For the people using it</dt><dd>The heaviest screens now load only the data they need, so they respond much faster. The interface has a modern look, and the system is stable.</dd></div>
+      <div><dt>For the business</dt><dd>Many rules that used to live in the code are now settings, so changes that needed a developer became simple.</dd></div>
+      <div><dt>For every release</dt><dd>Automated tests catch problems before users do. Dependencies are managed in one place, builds are repeatable, and every version is easy to roll back.</dd></div>
+      <div><dt>For whoever comes next</dt><dd>The code is split by business area, with boundaries checked by tests, and the decisions behind it are written down. It shouldn't depend on me to keep going.</dd></div>
+    </dl>
+  </section>
+
+  <section class="prose">
+    <h2>What I took from it</h2>
+    <p>The best solution wasn't the most modern one. It was the one that solved the problem in the time we had, and left room to keep improving.</p>
+    <div class="hero-links">
+      <a class="hero-primary" href="{{ '/projects/' | relative_url }}">View projects</a>
+      <a href="{{ '/' | relative_url }}">Back to About Me</a>
+    </div>
+  </section>
+</div>

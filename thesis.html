@@ -1,0 +1,90 @@
+---
+layout: default
+title: Failing fast on purpose
+share-description: "What a Circuit Breaker really buys you when a dependency gets slow, and what it costs. Results from my undergraduate thesis, measured with k6 and Resilience4j."
+show-avatar: false
+---
+
+<div class="portfolio">
+  <div class="page-intro">
+    <h1>Failing fast on purpose</h1>
+    <p>My undergraduate thesis at the Federal University of Uberlândia (UFU): what Circuit Breaker and Retry really buy you when one microservice gets slow, and what they cost.</p>
+    <div class="hero-links">
+      <a class="hero-primary" href="https://github.com/{{ site.social-network-links.github }}/microservice-resilience-benchmark" target="_blank" rel="noopener">View the code</a>
+      <a href="{{ '/projects/' | relative_url }}">All projects</a>
+    </div>
+  </div>
+
+  <section class="prose">
+    <h2>The problem</h2>
+    <p>In a microservices system, one slow service can hold up all the others. Every request waiting on it keeps a thread busy, and when the threads run out, even the healthy parts stop answering.</p>
+    <p>To study this, I built a small food delivery system in Spring Boot. Each order goes through a restaurant, a payment, and a delivery service. Then I made payments take 3 extra seconds and used k6 to send traffic to four versions of the system: no protection, Retry only, Circuit Breaker only, and both.</p>
+  </section>
+
+  <section>
+    <h2>The breaker did the work, not the retries</h2>
+    <figure class="chart">
+      <figcaption>
+        <strong>95th percentile response time, in seconds</strong>
+        <span>Stress test ramping up to 300 virtual users, with slow payments. Lower is faster. Rejected requests are included.</span>
+      </figcaption>
+      <dl class="bars">
+        <div><dt>No protection</dt><dd><i style="width: 84.8%"></i><b>4.42</b></dd></div>
+        <div><dt>Retry only</dt><dd><i style="width: 85%"></i><b>4.43</b></dd></div>
+        <div class="is-key"><dt>Circuit Breaker only</dt><dd><i style="width: 4.3%"></i><b>0.22</b></dd></div>
+        <div class="is-key"><dt>Circuit Breaker + Retry</dt><dd><i style="width: 4.6%"></i><b>0.24</b></dd></div>
+      </dl>
+    </figure>
+    <div class="prose">
+      <p>Retry alone changed nothing. A slow payment still succeeds in the end, so there is no error to retry. The Circuit Breaker notices that calls are slow, stops making them, and answers right away. That cut the 95th percentile by about 95%.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fast answers aren't free</h2>
+    <figure class="chart">
+      <figcaption>
+        <strong>What happened to each order</strong>
+        <span>30 seconds with 50 virtual users and slow payments.</span>
+      </figcaption>
+      <p class="legend"><span class="key-done">Completed</span><span class="key-rejected">Rejected quickly</span></p>
+      <dl class="bars">
+        <div><dt>No protection</dt><dd><i class="done" style="width: 25.4%"></i><b>400 completed</b></dd></div>
+        <div><dt>Circuit Breaker + Retry</dt><dd><i class="done" style="width: 3.4%"></i><i class="rejected" style="width: 81.6%"></i></dd><dd class="bar-note">54 completed, 1,284 rejected</dd></div>
+      </dl>
+    </figure>
+    <div class="prose">
+      <p>This is the trade-off. Without protection, every order went through, but each one took about 3 seconds. With the breaker, the system stayed responsive by turning most orders away while payments were slow.</p>
+      <p>So the breaker protects the system, not the order. A real product still needs a plan for what it rejects, like queuing the payment and confirming it later.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>When it helps</h2>
+    <dl class="facts">
+      <div><dt>Slow dependency</dt><dd>It helps a lot. Requests stop waiting on a service that can't keep up.</dd></div>
+      <div><dt>Instant errors</dt><dd>It doesn't make responses faster. When payments failed right away with a 503, both versions answered in under 0.1 seconds at the 95th percentile, because there was nothing to wait for.</dd></div>
+      <div><dt>Recovery</dt><dd>It recovers by itself. In a 2-minute test that started with slow payments, orders began completing again after the fault was turned off, and 116,477 of 220,018 went through.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>The numbers</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Test</th><th scope="col">Version</th><th scope="col">Median</th><th scope="col">95th percentile</th><th scope="col">Completed</th><th scope="col">Not completed</th></tr></thead>
+        <tbody>
+          <tr><td>Slow payments, 50 users</td><td>No protection</td><td>3.01 s</td><td>3.43 s</td><td>400</td><td>0</td></tr>
+          <tr><td>Slow payments, 50 users</td><td>Circuit Breaker + Retry</td><td>0.007 s</td><td>0.07 s</td><td>54</td><td>1,284</td></tr>
+          <tr><td>Slow payments, up to 300 users</td><td>No protection</td><td>3.02 s</td><td>4.42 s</td><td>4,765</td><td>0</td></tr>
+          <tr><td>Slow payments, up to 300 users</td><td>Retry only</td><td>3.02 s</td><td>4.43 s</td><td>4,769</td><td>0</td></tr>
+          <tr><td>Slow payments, up to 300 users</td><td>Circuit Breaker only</td><td>0.05 s</td><td>0.22 s</td><td>37</td><td>205,139</td></tr>
+          <tr><td>Slow payments, up to 300 users</td><td>Circuit Breaker + Retry</td><td>0.04 s</td><td>0.24 s</td><td>37</td><td>219,038</td></tr>
+          <tr><td>Instant 503 errors, 50 users</td><td>No protection</td><td>0.02 s</td><td>0.06 s</td><td>0</td><td>98,669</td></tr>
+          <tr><td>Instant 503 errors, 50 users</td><td>Circuit Breaker + Retry</td><td>0.02 s</td><td>0.08 s</td><td>0</td><td>92,864</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Everything ran locally, so read these as a comparison between versions, not as production capacity. The stress and 503 tests sent the next request as soon as one finished, which is why quick rejections add up so fast. The raw k6 output is <a href="https://github.com/{{ site.social-network-links.github }}/microservice-resilience-benchmark/tree/main/k6-testing/results" target="_blank" rel="noopener">in the repository</a>.</p>
+  </section>
+</div>

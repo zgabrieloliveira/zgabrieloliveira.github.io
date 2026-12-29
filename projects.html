@@ -1,0 +1,18 @@
+---
+layout: default
+title: Projects
+share-description: "Backend projects by Gabriel Oliveira in Java and .NET: resilience, idempotency, concurrency, event-driven architecture, and multi-tenancy."
+show-avatar: false
+---
+
+<div class="portfolio">
+  <div class="page-intro">
+    <h1>Projects</h1>
+    <p>Backend projects on resilience, concurrency, and data isolation. The thesis has its own page with the results; the other cards open the code on GitHub.</p>
+  </div>
+  <div class="project-grid">
+    {% for project in site.data.projects %}
+      {% include project-card.html project=project %}
+    {% endfor %}
+  </div>
+</div>

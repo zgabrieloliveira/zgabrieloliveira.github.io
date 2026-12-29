@@ -1,0 +1,49 @@
+# Cards shown on the home page (home: true) and on /projects.
+# metric / metric_label are optional; featured cards span the full width.
+# page: opens a page on this site instead of the GitHub repository.
+- title: Microservice Resilience Benchmark
+  repo: microservice-resilience-benchmark
+  featured: true
+  home: true
+  metric: "95%"
+  metric_label: lower p95 response time, by failing fast
+  page: /thesis/
+  summary: >-
+    My undergraduate thesis at the Federal University of Uberlândia (UFU). I slowed down one microservice on
+    purpose and measured what Circuit Breaker and Retry change: the system stays responsive, but it gets there
+    by rejecting orders. See the results and the trade-off.
+  tech: Java 17, Spring Boot 3, Resilience4j, Docker, k6
+
+- title: Idempotent Payment Gateway
+  repo: idempotent-payment-gateway
+  home: true
+  metric: "<200 ms"
+  metric_label: latency with 50+ concurrent users in k6
+  summary: >-
+    Payment API that makes client retries safe. Idempotency keys prevent duplicate transactions, and
+    pessimistic locking keeps balances consistent under concurrent requests.
+  tech: Java 17, Spring Boot 3, Redis, PostgreSQL
+
+- title: Real-Time Concurrency Booking
+  repo: realtime-concurrency-booking
+  home: true
+  metric: "1 of 50"
+  metric_label: simultaneous requests gets the seat, so no overbooking
+  summary: >-
+    Ticket booking API that uses Redis distributed locks to eliminate race conditions, and SignalR to
+    broadcast seat status in real time.
+  tech: .NET 8, Redis, SignalR, PostgreSQL, Docker
+
+- title: Event-Driven Webhook Dispatcher
+  repo: eda-webhook-dispatcher
+  summary: >-
+    Webhook delivery pipeline that stays stable when destination servers go down. A Circuit Breaker
+    contains the failures, and every delivery attempt is recorded for auditing.
+  tech: Java 17, Spring Boot, Apache Kafka, Resilience4j, PostgreSQL
+
+- title: SaaS Multi-tenancy Architecture
+  repo: saas-multitenant
+  summary: >-
+    Boilerplate for multi-tenant backends. Tenant filters apply automatically to EF Core queries and the
+    tenant ID is set on every insert, so isolation doesn't depend on each developer remembering it.
+  tech: .NET 9, EF Core, PostgreSQL, Docker

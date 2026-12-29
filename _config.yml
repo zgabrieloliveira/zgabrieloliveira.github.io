@@ -24,8 +24,8 @@ url: "https://zgabrieloliveira.github.io"
 ###############################################
 
 navbar-links:
-  About Me: "index"
-  Projects: "projects"
+  About Me: "/"
+  Projects: "/projects/"
   # You can add more links here later, e.g.:
   # Research: "research"
 
@@ -140,17 +140,17 @@ keywords: "software engineer, backend, java, .net, distributed systems, redis, k
 
 # Personalize the colours in your website. Colour values can be any valid CSS colour
 
-page-col: "#121212"
-text-col: "#E0E0E0"
-link-col: "#82B1FF"
-hover-col: "#448AFF"
-navbar-col: "#1E1E1E"
-navbar-text-col: "#FFFFFF"
-navbar-border-col: "#333333"
-footer-col: "#1E1E1E"
-footer-text-col: "#AAAAAA"
-footer-link-col: "#FFFFFF"
-footer-hover-col: "#82B1FF"
+page-col: "#0F0C0D"
+text-col: "#F4EDE8"
+link-col: "#FF2D3D"
+hover-col: "#FF6670"
+navbar-col: "#0F0C0D"
+navbar-text-col: "#F4EDE8"
+navbar-border-col: "#2B2223"
+footer-col: "#161112"
+footer-text-col: "#B5A8A4"
+footer-link-col: "#F4EDE8"
+footer-hover-col: "#FF2D3D"
 
 # Alternatively, the navbar, footer, and page background can be set to an image
 # instead of colour
@@ -163,8 +163,8 @@ footer-hover-col: "#82B1FF"
 #mobile-theme-col: "#0085A1"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
-#site-css:
-#  - "/assets/css/custom-styles.css"
+site-css:
+  - "/assets/css/portfolio.css"
 
 # If you have common JavaScript files that should be included in every page, list them here
 #site-js:

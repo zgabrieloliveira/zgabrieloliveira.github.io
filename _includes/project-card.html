@@ -1,0 +1,11 @@
+{% assign project = include.project %}
+<article class="project-card{% if project.featured %} project-card-featured{% endif %}">
+  {% if project.metric %}
+  <p class="project-metric"><strong>{{ project.metric | escape }}</strong> <span>{{ project.metric_label }}</span></p>
+  {% endif %}
+  <div class="project-body">
+    <h3>{% if project.page %}<a class="stretched-link" href="{{ project.page | relative_url }}">{% else %}<a class="stretched-link" href="https://github.com/{{ site.social-network-links.github }}/{{ project.repo }}" target="_blank" rel="noopener">{% endif %}{{ project.title }}</a></h3>
+    <p>{{ project.summary }}</p>
+    <p class="project-tech">{{ project.tech }}</p>
+  </div>
+</article>

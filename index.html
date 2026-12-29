@@ -1,86 +1,88 @@
 ---
-layout: page
-title: About Me
+layout: default
+share-title: Software Engineer
+share-description: "Software engineer with nearly three years building production systems in Java and .NET for energy, oil & gas, public safety, and pulp & paper."
+show-avatar: false
 ---
 
-<h1>Hello, I'm Gabriel 👋</h1>
+<div class="portfolio">
+  <div class="hero">
+    <div class="hero-id">
+      <span class="hero-photo"><img src="{{ site.avatar }}" alt="Gabriel Oliveira" width="460" height="460"></span>
+      <div>
+        <p class="hero-hello">Hello, I'm</p>
+        <h1>Gabriel Oliveira</h1>
+      </div>
+    </div>
+    <p class="hero-role">Software Engineer</p>
+    <p class="hero-summary">I have nearly three years of experience building production systems in Java and .NET for large organizations in energy, oil &amp; gas, public safety, and pulp &amp; paper. I like to understand the problem before picking the technology, weigh the trade-offs, and build the solution that makes sense for the business and stays maintainable as it grows.</p>
+    <div class="hero-links">
+      <a class="hero-primary" href="{{ '/projects/' | relative_url }}">View projects</a>
+      <a href="https://github.com/{{ site.social-network-links.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/{{ site.social-network-links.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:{{ site.social-network-links.email }}">Email</a>
+    </div>
+  </div>
 
-<blockquote style="font-size: 1.2em; border-left: 5px solid #D32F2F; padding-left: 15px; color: #E0E0E0; margin-top: 20px;">
-  <p><strong>"Technology is the ultimate enabler. My mission is to build systems that are as reliable as the opportunities they create."</strong></p>
-</blockquote>
+  <section class="why">
+    <blockquote>
+      <p>"Technology is the ultimate enabler. My mission is to build systems that are as reliable as the opportunities they create."</p>
+    </blockquote>
+    <div>
+      <p>To me, technology is a gateway to learning and connection. It's how I expanded my own world, and I want to build software that makes life easier for other people in the same way.</p>
+      <p>But for technology to be truly useful, it must be trustworthy. That's why I reject the "just make it work" mindset: I want what I build to create lasting value, not technical debt.</p>
+    </div>
+  </section>
 
-<div style="color: #E0E0E0; margin-top: 20px;">
-  <p>To me, technology is a gateway to learning and connection—it’s how I expanded my own world. My purpose is to build software that facilitates life in the same way. But for technology to be truly useful, it must be trustworthy.</p>
-  
-  <p>That is why I reject the "just make it work" mindset. I am committed to <strong>best practices</strong>, <strong>maintainability</strong>, and <strong>reliability</strong>. I don't just solve tickets; I engineer resilient solutions using <strong>Java (Spring Boot)</strong>, <strong>.NET</strong>, and <strong>Apache Kafka</strong>, ensuring that what I build creates lasting value, not technical debt.</p>
+  <section>
+    <h2>Experience</h2>
+    <dl class="facts">
+      <div>
+        <dt>Technical ownership</dt>
+        <dd>I currently own the technical side of a platform used by LD Celulose and hundreds of supplier companies.</dd>
+      </div>
+      <div>
+        <dt>Legacy modernization</dt>
+        <dd>I led that platform's move from a legacy monolith to a modular, DDD-based architecture. I did it in steps instead of a big rewrite, so people could keep working while it improved. <a href="{{ '/modernization/' | relative_url }}">Read how it went</a></dd>
+      </div>
+      <div>
+        <dt>Distributed systems</dt>
+        <dd>I previously built event-driven microservices, messaging integrations, and multi-tenant systems for clients including Petrobras and Brazil's National Civil Defense.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Selected projects</h2>
+    <div class="project-grid">
+      {% for project in site.data.projects %}
+        {% if project.home %}{% include project-card.html project=project %}{% endif %}
+      {% endfor %}
+    </div>
+    <p class="more-link"><a href="{{ '/projects/' | relative_url }}">See all projects</a></p>
+  </section>
+
+  <section>
+    <h2>Tech stack</h2>
+    <dl class="facts">
+      <div><dt>Backend</dt><dd>Java 17+, .NET 8/9, Go</dd></div>
+      <div><dt>Architecture</dt><dd>Microservices, Event-Driven Architecture, DDD, Clean Architecture</dd></div>
+      <div><dt>Data and messaging</dt><dd>PostgreSQL, MongoDB, Redis, Apache Kafka</dd></div>
+      <div><dt>DevOps</dt><dd>Docker, CI/CD (Jenkins), Linux</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Current focus</h2>
+    <dl class="facts">
+      <div><dt>Architecture</dt><dd>Modular systems and incremental modernization.</dd></div>
+      <div><dt>AI-assisted engineering</dt><dd>Spec-driven development, backed by automated tests and human review before every deploy.</dd></div>
+      <div><dt>Learning</dt><dd>Go, out of curiosity about how it handles high concurrency.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Life outside code</h2>
+    <p class="life">I like things that take practice: guitar, video games, the gym. I also like the ones where I just sit back and watch, like a good movie or a football match. Music and coffee go with all of it.</p>
+  </section>
 </div>
-
-<hr style="margin: 30px 0;">
-
-<h3>🛠️ Core Tech Stack</h3>
-
-<div class="row" style="color: #E0E0E0;">
-  
-  <div class="col-md-6" style="margin-bottom: 25px;">
-    <h4 style="color: #82B1FF; margin-top: 0; font-weight: bold; font-size: 1.1em;">Backend</h4>
-    <p style="margin: 0;">Java 17+, .NET 8/9, Go</p>
-  </div>
-
-  <div class="col-md-6" style="margin-bottom: 25px;">
-    <h4 style="color: #82B1FF; margin-top: 0; font-weight: bold; font-size: 1.1em;">Architecture</h4>
-    <p style="margin: 0;">Microservices, EDA (Event-Driven), Clean Architecture</p>
-  </div>
-
-  <div class="col-md-6" style="margin-bottom: 25px;">
-    <h4 style="color: #82B1FF; margin-top: 0; font-weight: bold; font-size: 1.1em;">Data & Cache</h4>
-    <p style="margin: 0;">PostgreSQL, MongoDB, Redis</p>
-  </div>
-
-  <div class="col-md-6" style="margin-bottom: 25px;">
-    <h4 style="color: #82B1FF; margin-top: 0; font-weight: bold; font-size: 1.1em;">DevOps</h4>
-    <p style="margin: 0;">Docker, CI/CD (Jenkins), Linux</p>
-  </div>
-
-</div>
-
-<hr style="margin: 30px 0;">
-
-<h3>🚀 What I Build</h3>
-<p>I don't just write code; I engineer systems. Check out my portfolio to see real-world implementations of:</p>
-
-<ul>
-  <li style="margin-bottom: 10px;"><strong>SaaS Multi-tenancy</strong> with secure data isolation.</li>
-  <li style="margin-bottom: 10px;"><strong>Payment Gateways</strong> proofed against race conditions and network failures.</li>
-  <li style="margin-bottom: 20px;"><strong>Event Pipelines</strong> built for high resilience with Kafka.</li>
-</ul>
-
-<hr style="margin: 30px 0;">
-
-<div class="row">
-  <div class="col-md-6">
-    <h3>🎯 Current Focus (2026)</h3>
-    <ul>
-      <li style="margin-bottom: 8px;"><strong>B.Sc. Thesis:</strong> Finalizing research on Circuit Breaker patterns.</li>
-      <li style="margin-bottom: 8px;"><strong>Deepening:</strong> Advanced <strong>Software Architecture</strong>, <strong>Spring Boot</strong>, and <strong>C#</strong>.</li>
-      <li style="margin-bottom: 8px;"><strong>Learning:</strong> Mastering <strong>Go (Golang)</strong> for high-concurrency systems.</li>
-    </ul>
-  </div>
-
-  <div class="col-md-6">
-    <h3>🎸 Life Outside Code</h3>
-    <p>When I'm not coding, you can find me:</p>
-    <ul>
-      <li style="margin-bottom: 8px;">Playing <strong>guitar</strong> or listening to music.</li>
-      <li style="margin-bottom: 8px;">Playing <strong>video games</strong> or hitting the <strong>gym</strong>.</li>
-      <li style="margin-bottom: 8px;">Watching <strong>football</strong> and <strong>F1</strong> on weekends.</li>
-    </ul>
-  </div>
-</div>
-
-<hr style="margin: 30px 0;">
-
-<p>
-  <a href="/projects" class="btn btn-primary btn-lg" style="background-color: #008AFF; border-color: #008AFF;">
-    👉 View My Projects
-  </a>
-</p>
